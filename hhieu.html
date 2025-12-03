@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Theo Dõi Sức Khỏe - Phòng Khám Bác Sĩ Hoàng Hiếu</title>
+
+    <!-- ICON Y TẾ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #e9f4ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(90deg, #0077cc, #0099ff);
+            padding: 25px;
+            text-align: center;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-bottom: 5px solid #005c99;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 60%;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            border-left: 8px solid #0099ff;
+        }
+
+        h2 {
+            color: #0077cc;
+            border-bottom: 3px solid #0077cc;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 17px;
+            color: #005c99;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 2px solid #a8d4ff;
+            background: #f7fbff;
+            font-size: 16px;
+        }
+
+        input:focus {
+            border-color: #0077cc;
+            outline: none;
+        }
+
+        button {
+            background: #0077cc;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #005c99;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 19px;
+        }
+
+        .info-box {
+            padding: 15px;
+            margin-top: 25px;
+            border-left: 6px solid #0077cc;
+            background: #eef7ff;
+            border-radius: 5px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #0077cc;
+            color: white;
+            font-size: 16px;
+            border-top: 5px solid #005c99;
+        }
+
+        .icon {
+            color: #0077cc;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <i class="fa-solid fa-stethoscope"></i> 
+    Phòng Khám Sức Khỏe – Bác Sĩ Hoàng Hiếu
+</header>
+
+<div class="container">
+    <h2><i class="fa-solid fa-heart-pulse icon"></i> Tính Chỉ Số BMI</h2>
+
+    <div class="input-group">
+        <label><i class="fa-solid fa-ruler-vertical icon"></i> Chiều cao (cm):</label>
+        <input type="number" id="height" placeholder="Ví dụ: 170">
+    </div>
+
+    <div class="input-group">
+        <label><i class="fa-solid fa-weight-scale icon"></i> Cân nặng (kg):</label>
+        <input type="number" id="weight" placeholder="Ví dụ: 65">
+    </div>
+
+    <button onclick="calculateBMI()">
+        <i class="fa-solid fa-calculator"></i> Tính BMI
+    </button>
+
+    <div id="result"></div>
+    <div id="mealPlan" class="info-box"></div>
+</div>
+
+<footer>
+    © 2025 Phòng Khám Sức Khỏe Bác Sĩ Hoàng Hiếu – Chăm sóc sức khỏe của bạn là sứ mệnh của chúng tôi.
+</footer>
+
+<script>
+function calculateBMI() {
+    let height = document.getElementById("height").value;
+    let weight = document.getElementById("weight").value;
+
+    if (height === "" || weight === "") {
+        alert("Vui lòng nhập đầy đủ chiều cao và cân nặng!");
+        return;
+    }
+
+    height = height / 100;
+    let bmi = (weight / (height * height)).toFixed(1);
+
+    let status = "";
+    let meal = "";
+
+    if (bmi < 18.5) {
+        status = "Gầy";
+        meal = `
+        • Ăn thêm cơm, khoai, yến mạch.<br>
+        • Uống sữa và bổ sung protein.<br>
+        • Tập gym tăng cơ 3–4 buổi/tuần.<br>`;
+    } else if (bmi < 25) {
+        status = "Bình thường";
+        meal = `
+        • Duy trì ăn uống cân bằng.<br>
+        • Nhiều rau xanh, uống đủ nước.<br>
+        • Tập thể dục 30 phút/ngày.<br>`;
+    } else if (bmi < 30) {
+        status = "Thừa cân";
+        meal = `
+        • Giảm tinh bột, tăng rau và đạm nạc.<br>
+        • Hạn chế chiên rán, nước ngọt.<br>
+        • Tập cardio 40 phút/ngày.<br>`;
+    } else {
+        status = "Béo phì";
+        meal = `
+        • Giảm 50% tinh bột.<br>
+        • Chỉ ăn thịt nạc, rau, trái cây ít đường.<br>
+        • Tập: 30 phút đi bộ + 20 phút cardio mỗi ngày.<br>`;
+    }
+
+    document.getElementById("result").innerHTML =
+        `<p><strong>BMI của bạn:</strong> ${bmi}</p>
+         <p><strong>Tình trạng sức khỏe:</strong> ${status}</p>`;
+
+    document.getElementById("mealPlan").innerHTML =
+        `<h3><i class="fa-solid fa-utensils icon"></i> Gợi ý chế độ ăn:</h3>${meal}`;
+}
+</script>
+
+</body>
+</html>
